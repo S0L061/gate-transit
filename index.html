@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="REC Gate Transit" />
+  <title>REC Bijnor • Campus Gate Transit</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%2310b981' fill-opacity='0.2'/%3E%3Cpath d='M18 36h28v6a2 2 0 0 1-2 2h-2a4 4 0 0 1-8 0H30a4 4 0 0 1-8 0h-2a2 2 0 0 1-2-2v-6zm4-12h20l4 10H18l4-10z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-page: #e2e8f0;
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-400: #34d399;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-900: #78350f;
+      --amber-800: #92400e;
+      --amber-600: #d97706;
+      --amber-400: #fbbf24;
+      --amber-300: #fcd34d;
+      --amber-200: #fde68a;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --blue-800: #1e40af;
+      --blue-600: #2563eb;
+      --blue-100: #dbeafe;
+      --rose-700: #be123c;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--slate-800);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      padding-bottom: 80px;
+    }
+
+    /* Top Header */
+    .top-header {
+      background: var(--slate-900);
+      color: #ffffff;
+      padding: 13px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-400);
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fare-pill-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--emerald-400);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-400);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Location & Clock Strip */
+    .location-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .location-label {
+      font-weight: 700;
+      color: var(--slate-800);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .clock-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    /* Destination Filter Bar */
+    .filter-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      color: var(--slate-700);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--slate-900);
+      color: #ffffff;
+      border-color: var(--slate-900);
+    }
+
+    /* Surge Alert Banner */
+    .surge-banner {
+      display: none;
+      background: var(--blue-100);
+      border: 1px solid #93c5fd;
+      color: var(--blue-800);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .surge-banner.visible {
+      display: flex;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 17px;
+      border: 2px solid var(--emerald-500);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease;
+    }
+
+    .hero-card.amber-border { border-color: var(--amber-600); }
+    .hero-card.rose-border { border-color: var(--rose-600); }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-400);
+    }
+
+    .eta-badge {
+      background: var(--emerald-600);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.03em;
+    }
+
+    .eta-badge.amber { background: var(--amber-600); }
+    .eta-badge.rose { background: var(--rose-600); }
+
+    .hero-time-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .hero-time {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .fare-tag {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-400);
+      color: var(--emerald-700);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .hero-slot {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald-700);
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .stat-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-top: 2px;
+    }
+
+    .stat-val.route { font-size: 12.5px; }
+
+    .vehicle-strip {
+      margin-top: 11px;
+      background: var(--slate-50);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--slate-600);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--blue-600);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Boarding Zone & Digital Token Card */
+    .zone-card {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-300);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .zone-tag {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.32);
+      color: var(--amber-900);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .zone-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-top: 6px;
+    }
+
+    .zone-desc {
+      font-size: 12px;
+      color: var(--slate-700);
+      margin-top: 2px;
+    }
+
+    .checkin-row {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--amber-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .waiting-label {
+      font-size: 11px;
+      color: var(--slate-600);
+      font-weight: 600;
+    }
+
+    .waiting-num {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    .btn-primary {
+      background: var(--slate-900);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.96); }
+    .btn-primary.checked { background: var(--emerald-600); }
+
+    /* Digital Boarding Token */
+    .token-box {
+      display: none;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1.5px dashed var(--emerald-600);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .token-box.visible { display: block; }
+
+    .token-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .token-id {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--emerald-700);
+      letter-spacing: 0.02em;
+    }
+
+    .token-meta {
+      font-size: 11px;
+      color: var(--slate-600);
+      margin-top: 4px;
+    }
+
+    /* Standard White Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .card-hint {
+      font-size: 11px;
+      color: var(--slate-400);
+      font-weight: 600;
+    }
+
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .slot-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .slot-time-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slot-time {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .slot-code {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .slot-route {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .slot-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-blue { background: var(--blue-100); color: var(--blue-800); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-800); }
+    .badge-emerald { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-rose { background: var(--rose-100); color: var(--rose-700); }
+
+    .slot-seats {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-700);
+      margin-top: 4px;
+    }
+
+    /* Quick Safety & Feedback Strip */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .quick-btn {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-btn-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .quick-btn-sub {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    /* Offline Accordion */
+    details.card summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-700);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.card summary::-webkit-details-marker { display: none; }
+
+    .timetable-body {
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid var(--slate-100);
+      font-size: 12px;
+      color: var(--slate-600);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .last-ride {
+      color: var(--rose-600);
+      font-weight: 700;
+      padding-top: 3px;
+    }
+
+    /* Driver / Admin Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .pill-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--slate-800);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .ctrl-btn.active {
+      background: var(--slate-900);
+      color: #ffffff;
+      border-color: var(--slate-900);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stepper-btn {
+      width: 40px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .surge-btn {
+      width: 100%;
+      background: var(--blue-600);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dispatch-btn {
+      width: 100%;
+      background: var(--emerald-600);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reset-btn {
+      width: 100%;
+      background: #ffffff;
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* AID151 Design Thinking Tab */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metric-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--emerald-700);
+    }
+
+    .metric-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .dt-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+    }
+
+    .dt-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--slate-900);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .dt-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .dt-text {
+      font-size: 12px;
+      color: var(--slate-600);
+      margin-top: 2px;
+    }
+
+    .feedback-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .fb-btn {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .fb-btn.selected {
+      background: var(--emerald-50);
+      border-color: var(--emerald-500);
+      color: var(--emerald-700);
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--slate-400);
+      padding: 4px 8px 10px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-top: 1px solid var(--slate-200);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 40;
+      box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-400);
+      cursor: pointer;
+    }
+
+    .nav-btn.active { color: var(--slate-900); }
+    .nav-icon { font-size: 17px; line-height: 1; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 360px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .modal-body {
+      padding: 13px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    .modal-body span { color: var(--slate-500); }
+
+    .fare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .fare-table td {
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .fare-table td:last-child {
+      text-align: right;
+      font-weight: 800;
+      color: var(--emerald-700);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: var(--slate-900);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 70;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Upgraded Feature Cards: Fare Split, Stand Queue & Safe-Ride Guard */
+    .segment-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-700);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--slate-900);
+      color: #ffffff;
+      border-color: var(--slate-900);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-600);
+      margin-bottom: 5px;
+    }
+
+    .field-select,
+    .field-input {
+      width: 100%;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-900);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field-select:focus,
+    .field-input:focus {
+      border-color: var(--emerald-600);
+      background: #ffffff;
+    }
+
+    .fare-result-box {
+      margin-top: 11px;
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-400);
+      border-radius: 13px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fare-per-person {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--emerald-700);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .fare-per-unit {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    .fare-breakdown {
+      text-align: right;
+      font-size: 11px;
+      color: var(--slate-600);
+      font-weight: 600;
+    }
+
+    .fare-breakdown strong {
+      display: block;
+      color: var(--slate-900);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    /* Stand Queue */
+    .stand-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stand-item {
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .stand-item.selected {
+      background: var(--emerald-50);
+      border-color: var(--emerald-500);
+    }
+
+    .stand-bay {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      letter-spacing: 0.04em;
+    }
+
+    .stand-plate {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .stand-sub {
+      font-size: 11px;
+      color: var(--slate-600);
+      margin-top: 2px;
+    }
+
+    .stand-token-card {
+      display: none;
+      margin-top: 11px;
+      background: var(--slate-900);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .stand-token-card.visible {
+      display: block;
+    }
+
+    .stand-token-card.expired {
+      background: var(--rose-50);
+      color: var(--slate-900);
+      border: 1.5px solid var(--rose-600);
+    }
+
+    .stand-token-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stand-token-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--emerald-400);
+    }
+
+    .stand-token-card.expired .stand-token-code {
+      color: var(--rose-600);
+    }
+
+    .token-timer-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald-400);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .token-timer-pill.urgent {
+      background: rgba(251, 191, 36, 0.22);
+      color: var(--amber-300);
+    }
+
+    .token-timer-pill.expired {
+      background: var(--rose-100);
+      color: var(--rose-700);
+    }
+
+    .token-progress-track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 9px 0;
+    }
+
+    .stand-token-card.expired .token-progress-track {
+      background: var(--rose-100);
+    }
+
+    .token-progress-fill {
+      height: 100%;
+      background: var(--emerald-400);
+      transition: width 0.5s linear;
+    }
+
+    .stand-token-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .btn-ghost-light {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stand-token-card.expired .btn-ghost-light {
+      background: #ffffff;
+      color: var(--slate-800);
+      border-color: var(--slate-200);
+    }
+
+    /* Safe-Ride Trip Guard */
+    .guard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    @media (max-width: 360px) {
+      .guard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .guard-card-preview {
+      display: none;
+      margin-top: 12px;
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 15px;
+      padding: 14px;
+      border: 1.5px solid var(--emerald-500);
+    }
+
+    .guard-card-preview.visible {
+      display: block;
+    }
+
+    .guard-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 9px;
+    }
+
+    .guard-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .guard-detail-lbl {
+      font-size: 10px;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .guard-detail-val {
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 1px;
+      word-break: break-word;
+    }
+
+    .guard-share-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.9fr;
+      gap: 6px;
+      margin-top: 11px;
+    }
+
+    .btn-share-primary {
+      background: var(--emerald-500);
+      color: var(--slate-900);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-share-wa {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-share-copy {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Live Google Maps & GPS Tracker */
+    .map-frame-wrap {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      height: 210px;
+    }
+
+    .map-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .map-mode-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    @media (max-width: 360px) {
+      .map-mode-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .map-mode-btn {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--slate-700);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .map-mode-btn.active {
+      background: var(--slate-900);
+      color: #ffffff;
+      border-color: var(--slate-900);
+    }
+
+    .gps-readout-box {
+      margin-top: 10px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gps-readout-box.connected {
+      background: var(--emerald-50);
+      border-color: var(--emerald-400);
+    }
+
+    .gps-distance-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--slate-900);
+      line-height: 1.1;
+    }
+
+    .gps-readout-box.connected .gps-distance-val {
+      color: var(--emerald-700);
+    }
+
+    .gps-status-sub {
+      font-size: 11px;
+      color: var(--slate-600);
+      margin-top: 2px;
+    }
+
+    .gps-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    @media (max-width: 360px) {
+      .gps-actions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-gmaps-app {
+      background: var(--blue-600);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div>
+        <div class="brand-sub">Rajkiya Engineering College</div>
+        <div class="brand-title">REC Bijnor • Gate Transit</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="fare-pill-btn" onclick="openModal('fareModal')">₹ Fare Chart</button>
+        <div class="live-pill">
+          <span class="pulse-dot"></span>
+          <span>LIVE</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="toast" class="toast">Updated</div>
+
+    <main class="main-content">
+
+      <!-- TAB 1: STUDENT LIVE BOARDING VIEW -->
+      <div id="tab-student" class="tab-view active">
+        <div class="location-bar">
+          <span class="location-label">📍 Main Gate • Zone A</span>
+          <span id="liveClock" class="clock-text">--:-- --</span>
+        </div>
+
+        <!-- Route / Destination Filter -->
+        <div class="filter-scroll" id="filterBar">
+          <button type="button" class="filter-chip active" onclick="setFilter('ALL', this)">All Routes</button>
+          <button type="button" class="filter-chip" onclick="setFilter('Station', this)">Railway Station (₹15)</button>
+          <button type="button" class="filter-chip" onclick="setFilter('Chowk', this)">Main Chowk (₹15)</button>
+          <button type="button" class="filter-chip" onclick="setFilter('Bus Stand', this)">Bus Stand (₹20)</button>
+        </div>
+
+        <!-- Crowd Surge Notification -->
+        <div id="surgeBanner" class="surge-banner">
+          <span>⚡ High Demand (15+ waiting): Extra E-Rickshaw dispatched!</span>
+        </div>
+
+        <!-- Primary Hero Card -->
+        <section id="heroCard" class="hero-card">
+          <div class="hero-top">
+            <span class="eyebrow">Next Arrival</span>
+            <span id="etaBadge" class="eta-badge">ARRIVING • ETA 3 MIN</span>
+          </div>
+
+          <div class="hero-time-row">
+            <div class="hero-time" id="heroTime">08:40 AM</div>
+            <span class="fare-tag" id="heroFare">₹15 Fixed</span>
+          </div>
+          <div class="hero-slot" id="heroSlot">Slot G-04 • Shared E-Rickshaw</div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Available Seats</div>
+              <div class="stat-val" id="heroSeats">3 Seats Left</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Route</div>
+              <div class="stat-val route" id="heroRoute">Gate → Station / Chowk</div>
+            </div>
+          </div>
+
+          <div class="vehicle-strip">
+            <span>🛺 Vehicle: <strong id="heroVehicle" style="color:#0f172a;">UP-20-T-4321</strong></span>
+            <button type="button" class="link-btn" onclick="openModal('driverModal')">Driver Info →</button>
+          </div>
+        </section>
+
+        <!-- Boarding Zone & Digital Queue Token -->
+        <section class="zone-card">
+          <span class="zone-tag">Orderly Boarding Rule</span>
+          <h2 class="zone-title">Zone A (Left of Main Gate)</h2>
+          <p class="zone-desc">
+            Road edge par bheed na lagayein. Yellow marked line ke andar wait karein.
+          </p>
+
+          <div class="checkin-row">
+            <div>
+              <div class="waiting-label">Students Ready at Gate:</div>
+              <div class="waiting-num"><span id="waitingCount">12</span> Students</div>
+            </div>
+            <button type="button" id="checkInBtn" class="btn-primary" onclick="toggleCheckIn()">
+              ✋ I Am Waiting Here
+            </button>
+          </div>
+
+          <!-- Instant Digital Boarding Token -->
+          <div id="tokenBox" class="token-box">
+            <div class="token-head">
+              <span class="token-id" id="tokenId">🎟️ Boarding Token #A-13</span>
+              <span class="badge badge-emerald">Zone A Verified</span>
+            </div>
+            <div class="token-meta" id="tokenMeta">
+              Show this token to driver Ramesh Kumar • Fixed Fare ₹15
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. Live Google Map & GPS -->
+        <section class="card" id="mapsGpsCard">
+          <div class="card-header">
+            <h3 class="card-title">🗺️ Live Google Map &amp; GPS</h3>
+            <span class="badge badge-blue" id="gpsLiveBadge">Chandpur City</span>
+          </div>
+          <div class="map-mode-row" id="mapModeRow">
+            <button type="button" class="map-mode-btn active" onclick="setMapView('corridor', this)">🏙️ Chandpur</button>
+            <button type="button" class="map-mode-btn" onclick="setMapView('gate', this)">📍 REC Gate</button>
+            <button type="button" class="map-mode-btn" onclick="setMapView('busstand', this)">🚌 Bus Stand</button>
+            <button type="button" class="map-mode-btn" onclick="setMapView('station', this)">🚉 Station</button>
+          </div>
+          <div class="map-frame-wrap">
+            <iframe
+              id="transitMapFrame"
+              class="map-iframe"
+              title="Chandpur City Map: REC Bijnor Main Gate, Chandpur Bus Stand and Chandpur Railway Station"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?saddr=29.1322,78.2466+(REC+Bijnor+Main+Gate,+Jaleelpur+Road)&daddr=29.1350,78.2708+(Chandpur+Bus+Stand)+to:29.1319,78.2765+(Chandpur+Railway+Station)&z=14&output=embed">
+            </iframe>
+          </div>
+          <div class="gps-readout-box" id="gpsReadoutBox">
+            <div>
+              <div class="gps-distance-val" id="gpsDistanceValue">-- km to Gate</div>
+              <div class="gps-status-sub" id="gpsStatusText">Connect GPS to measure live distance to REC Bijnor Main Gate (Chandpur)</div>
+            </div>
+            <span class="badge badge-amber" id="gpsAccuracyBadge">GPS Off</span>
+          </div>
+          <div class="gps-actions-grid">
+            <button type="button" class="btn-primary" id="connectGpsBtn" onclick="connectLiveGps()">
+              📡 Connect My Live GPS
+            </button>
+            <a id="openGmapsLink" class="btn-gmaps-app" href="https://www.google.com/maps/dir/?api=1&destination=29.1322,78.2466&travelmode=driving" target="_blank" rel="noopener noreferrer">
+              🧭 Open in Google Maps
+            </a>
+          </div>
+        </section>
+
+        <!-- Upcoming Departure Slots -->
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Upcoming Departure Slots</h3>
+            <span class="card-hint" id="queueCountLabel">3 Upcoming</span>
+          </div>
+          <div class="slot-list" id="slotsList"></div>
+        </section>
+
+        <!-- 3. Main Gate Auto Queue & Token -->
+        <section class="card" id="standQueueCard">
+          <div class="card-header">
+            <h3 class="card-title">🛺 Main Gate Auto Queue</h3>
+            <span class="badge badge-amber" id="standWaitingBadge">4 at Gate</span>
+          </div>
+          <p style="font-size:11.5px; color:#64748b; margin-bottom:10px;">
+            Tap a waiting e-rickshaw or auto at REC Bijnor Gate to generate a 5-min boarding token.
+          </p>
+          <div class="stand-list" id="standQueueList"></div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn-primary" style="width:100%;" id="issueStandTokenBtn" onclick="issueStandToken()">
+              🎟️ Generate 5-Min Boarding Token
+            </button>
+          </div>
+
+          <div id="standTokenCard" class="stand-token-card">
+            <div class="stand-token-top">
+              <div>
+                <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:#94a3b8; font-weight:700;">REC Bijnor Gate Token</div>
+                <div class="stand-token-code" id="standTokenCode">AUTO-04</div>
+              </div>
+              <span class="token-timer-pill" id="standTokenTimer">05:00</span>
+            </div>
+            <div class="token-progress-track">
+              <div class="token-progress-fill" id="standTokenProgress" style="width:100%;"></div>
+            </div>
+            <div id="standTokenDetails" style="font-size:11.5px; color:#cbd5e1;">
+              Bay 1 • UP-20-T-4321 (Ramesh Kumar) • Valid for 5 mins
+            </div>
+            <div class="stand-token-actions">
+              <button type="button" class="btn-ghost-light" onclick="useTokenInTripGuard()">🛡️ Add to Trip Guard</button>
+              <button type="button" class="btn-ghost-light" onclick="cancelStandToken()">✕ Release Token</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Shared Auto Fare-Split Calculator -->
+        <section class="card" id="fareSplitCard">
+          <div class="card-header">
+            <h3 class="card-title">🧮 Shared Auto Fare-Split</h3>
+            <span class="badge badge-emerald">Chandpur Stops</span>
+          </div>
+          <div>
+            <label class="form-label" for="splitDestSelect">Select Stop in Chandpur (from REC Gate)</label>
+            <select id="splitDestSelect" class="field-select" onchange="updateFareSplit()">
+              <option value="bus_stand">Chandpur Bus Stand (Full Auto ₹60 • ₹15/seat)</option>
+              <option value="railway_station">Chandpur Railway Station (Full Auto ₹80 • ₹20/seat)</option>
+              <option value="jaleelpur_road">Jaleelpur Road (Full Auto ₹40 • ₹10/seat)</option>
+              <option value="main_market">Chandpur Main Market (Full Auto ₹60 • ₹15/seat)</option>
+            </select>
+          </div>
+          <div style="margin-top:10px;">
+            <span class="form-label">Riders Sharing (1 to 4 Students)</span>
+            <div class="segment-grid" id="riderCountGroup">
+              <button type="button" class="seg-btn" onclick="setRiderCount(1, this)">1 Rider</button>
+              <button type="button" class="seg-btn" onclick="setRiderCount(2, this)">2 Riders</button>
+              <button type="button" class="seg-btn" onclick="setRiderCount(3, this)">3 Riders</button>
+              <button type="button" class="seg-btn active" onclick="setRiderCount(4, this)">4 Riders</button>
+            </div>
+          </div>
+          <div class="fare-result-box">
+            <div>
+              <div class="fare-per-person" id="splitPerPerson">₹15</div>
+              <div class="fare-per-unit">Exact per student</div>
+            </div>
+            <div class="fare-breakdown">
+              <strong id="splitFormula">₹60 total ÷ 4 students</strong>
+              <span id="splitSavings">Matches fixed ₹15/seat shared fare</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Safe-Ride Trip Guard Card -->
+        <section class="card" id="safeRideCard">
+          <div class="card-header">
+            <h3 class="card-title">🛡️ Safe-Ride Trip Guard</h3>
+            <button type="button" class="link-btn" onclick="fillGuardFromActiveVehicle()">Use Gate Auto ↓</button>
+          </div>
+          <p style="font-size:11.5px; color:#64748b; margin-bottom:10px;">
+            For evening or railway station trips: log plate &amp; driver number to generate a 1-tap shareable card.
+          </p>
+          <div class="guard-grid">
+            <div>
+              <label class="form-label" for="guardPlateInput">Auto Plate No.</label>
+              <input id="guardPlateInput" class="field-input" type="text" placeholder="UP-20-T-4321" maxlength="18" />
+            </div>
+            <div>
+              <label class="form-label" for="guardPhoneInput">Driver Phone No.</label>
+              <input id="guardPhoneInput" class="field-input" type="tel" inputmode="tel" placeholder="9837012345" maxlength="15" />
+            </div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label class="form-label" for="guardTripSelect">Trip Route / Timing</label>
+            <select id="guardTripSelect" class="field-select">
+              <option value="Evening Trip • Gate → Chandpur Railway Station">Evening Trip • Gate → Chandpur Railway Station</option>
+              <option value="Evening Trip • Gate → Chandpur Bus Stand">Evening Trip • Gate → Chandpur Bus Stand</option>
+              <option value="Evening Trip • Gate → Chandpur Main Market">Evening Trip • Gate → Chandpur Main Market</option>
+              <option value="Station / Late Return → REC Bijnor (Jaleelpur Rd)">Station / Late Return → REC Bijnor (Jaleelpur Rd)</option>
+            </select>
+          </div>
+          <button type="button" class="btn-primary" style="width:100%;" onclick="generateSafetyCard()">
+            🛡️ Generate Copyable Safety Card
+          </button>
+
+          <div id="guardPreviewCard" class="guard-card-preview">
+            <div class="guard-preview-head">
+              <div>
+                <div style="font-size:10px; font-weight:800; letter-spacing:0.06em; color:#34d399;">REC BIJNOR • SAFE-RIDE GUARD</div>
+                <div style="font-size:13px; font-weight:800; color:#ffffff; margin-top:2px;" id="guardPreviewRoute">Evening Trip • Gate → Station</div>
+              </div>
+              <span class="badge badge-emerald">VERIFIED</span>
+            </div>
+            <div class="guard-detail-grid">
+              <div>
+                <div class="guard-detail-lbl">Auto / E-Rickshaw</div>
+                <div class="guard-detail-val" id="guardPreviewPlate">UP-20-T-4321</div>
+              </div>
+              <div>
+                <div class="guard-detail-lbl">Driver Contact</div>
+                <div class="guard-detail-val"><a id="guardPreviewPhoneLink" href="tel:9837012345" style="color:#34d399; text-decoration:none;">9837012345</a></div>
+              </div>
+              <div>
+                <div class="guard-detail-lbl">Boarding Point</div>
+                <div class="guard-detail-val">REC Gate Zone A</div>
+              </div>
+              <div>
+                <div class="guard-detail-lbl">Logged Time</div>
+                <div class="guard-detail-val" id="guardPreviewTime">--:--</div>
+              </div>
+            </div>
+            <div style="font-size:10.5px; color:#cbd5e1; margin-top:9px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.12);">
+              Emergency: <strong>112 (UP Police)</strong> • REC Gate Security Post #1
+            </div>
+            <div class="guard-share-row">
+              <button type="button" class="btn-share-primary" onclick="copySafetyCard()">📋 1-Tap Copy Card</button>
+              <a id="guardWaLink" class="btn-share-wa" href="#" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+              <button type="button" class="btn-share-copy" onclick="shareSafetyCard()">📤 Share</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gate Safety & Quick Helpdesk -->
+        <div class="quick-grid">
+          <button type="button" class="quick-btn" onclick="openModal('safetyModal')">
+            <div class="quick-btn-title">🛡️ Gate Safety & SOS</div>
+            <div class="quick-btn-sub">REC Security & Proctor Desk</div>
+          </button>
+          <button type="button" class="quick-btn" onclick="openModal('fareModal')">
+            <div class="quick-btn-title">💳 Fixed Fare Card</div>
+            <div class="quick-btn-sub">No overcharging guarantee</div>
+          </button>
+        </div>
+
+        <!-- Backup Static Timetable -->
+        <details class="card">
+          <summary>
+            <span>📋 Backup Peak-Hour Schedule (100% Offline)</span>
+            <span>▼</span>
+          </summary>
+          <div class="timetable-body">
+            <p>• <strong>Morning Rush (08:30 AM – 10:00 AM):</strong> Every 10–15 mins</p>
+            <p>• <strong>Afternoon Break (01:00 PM – 02:00 PM):</strong> Every 20 mins</p>
+            <p>• <strong>Evening Dispersal (04:30 PM – 06:00 PM):</strong> Every 10 mins</p>
+            <p class="last-ride">• Last Campus Gate Ride: 06:30 PM sharp</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- TAB 2: DRIVER / GATE COORDINATOR LIVE DEMO PANEL -->
+      <div id="tab-driver" class="tab-view">
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">🎛️ Live Presentation Simulator</h3>
+            <span class="badge badge-emerald">Driver / Gate View</span>
+          </div>
+          <p style="font-size:12px; color:#475569; margin-bottom:12px;">
+            Demonstrate real-time gate coordination during your presentation:
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            <!-- ETA Control -->
+            <div class="control-group">
+              <div class="control-label">1. Update Arrival Status / ETA</div>
+              <div class="pill-row">
+                <button type="button" class="ctrl-btn" onclick="setEta(0, this)">At Gate</button>
+                <button type="button" class="ctrl-btn" onclick="setEta(2, this)">2 Min</button>
+                <button type="button" class="ctrl-btn active" onclick="setEta(3, this)">3 Min</button>
+                <button type="button" class="ctrl-btn" onclick="setEta(6, this)">Delay 6m</button>
+              </div>
+            </div>
+
+            <!-- Seats Control -->
+            <div class="control-group">
+              <div class="control-label">2. Update Available Seats (Max 5)</div>
+              <div class="stepper-row">
+                <button type="button" class="stepper-btn" onclick="changeSeats(-1)">−</button>
+                <strong id="adminSeatDisplay" style="font-size:15px; color:#0f172a;">3 Seats Available</strong>
+                <button type="button" class="stepper-btn" onclick="changeSeats(1)">+</button>
+              </div>
+            </div>
+
+            <!-- Simulate Rush Hour Crowd -->
+            <button type="button" class="surge-btn" onclick="simulateCrowdSurge()">
+              👥 Simulate Peak Rush (+5 Students Waiting)
+            </button>
+
+            <!-- Dispatch Next Slot -->
+            <button type="button" class="dispatch-btn" onclick="dispatchVehicle()">
+              🛺 Complete Boarding & Advance Next Slot
+            </button>
+
+            <button type="button" class="reset-btn" onclick="resetDemo()">
+              ↺ Reset Demo to Initial State
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: AID151 DESIGN THINKING PRESENTATION NOTES -->
+      <div id="tab-project" class="tab-view">
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">AID151 • Design Thinking Summary</h3>
+            <span class="badge badge-blue">REC Bijnor</span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-val">18m → 4m</div>
+              <div class="metric-lbl">Avg Wait Time</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">100%</div>
+              <div class="metric-lbl">Fixed Fare Clarity</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val" id="metricCheckins">12</div>
+              <div class="metric-lbl">Active Queue</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <div class="dt-step">
+              <div class="dt-num">1</div>
+              <div>
+                <div class="dt-heading">Empathize & Define</div>
+                <div class="dt-text">Students face arrival uncertainty, highway-edge congestion, and fare disputes outside REC Bijnor Main Gate during peak dispersal.</div>
+              </div>
+            </div>
+
+            <div class="dt-step">
+              <div class="dt-num">2</div>
+              <div>
+                <div class="dt-heading">Ideate</div>
+                <div class="dt-text">Combine a QR-accessible Gate Transit board with Zone A yellow-line boarding tokens and 1-tap demand signaling.</div>
+              </div>
+            </div>
+
+            <div class="dt-step">
+              <div class="dt-num">3</div>
+              <div>
+                <div class="dt-heading">Prototype & User Feedback</div>
+                <div class="dt-text">Added route filters, fixed fare cards (₹15–₹20), verified driver IDs, and an offline timetable for low-signal zones.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Evaluator Feedback -->
+          <div style="margin-top:13px; padding-top:12px; border-top:1px solid #e2e8f0;">
+            <div class="control-label">Quick Prototype Feedback (Tap to Test):</div>
+            <div class="feedback-row">
+              <button type="button" class="fb-btn" onclick="submitFeedback('Clear & Fast', this)">👍 Clear & Fast</button>
+              <button type="button" class="fb-btn" onclick="submitFeedback('Safe Zone A', this)">🛡️ Safe Zone A</button>
+              <button type="button" class="fb-btn" onclick="submitFeedback('Fair Pricing', this)">💳 Fair Pricing</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="app-footer">
+        AID151 Design Thinking & Innovation Project • REC Bijnor<br />
+        Campus Gate Transit & Arrival Clarity
+      </footer>
+    </main>
+
+    <!-- Bottom App Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" id="nav-student" onclick="switchTab('student')">
+        <span class="nav-icon">🛺</span>
+        <span>Student View</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-driver" onclick="switchTab('driver')">
+        <span class="nav-icon">🎛️</span>
+        <span>Driver / Demo</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-project" onclick="switchTab('project')">
+        <span class="nav-icon">📋</span>
+        <span>AID151 Info</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Driver Details Modal -->
+  <div id="driverModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('driverModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h4 style="font-size:15px; font-weight:800; color:#0f172a;">Verified Campus Route Driver</h4>
+        <button type="button" style="background:none; border:none; font-size:18px; font-weight:800; color:#64748b; cursor:pointer;" onclick="closeModal('driverModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><span>Driver Name:</span> <strong id="modalDriver">Ramesh Kumar</strong></p>
+        <p><span>Vehicle No:</span> <strong id="modalVehicle">UP-20-T-4321 (E-Rickshaw)</strong></p>
+        <p><span>REC Gate Badge:</span> <strong style="color:#059669;">Verified #REC-104</strong></p>
+        <p><span>Fixed Student Fare:</span> <strong id="modalFare">₹15 (Gate to Station)</strong></p>
+        <p><span>Live Status:</span> <strong id="modalStatus" style="color:#059669;">On Route • 800m away</strong></p>
+      </div>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('driverModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Fixed Fare Card Modal -->
+  <div id="fareModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('fareModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h4 style="font-size:15px; font-weight:800; color:#0f172a;">REC Bijnor Approved Student Fares</h4>
+        <button type="button" style="background:none; border:none; font-size:18px; font-weight:800; color:#64748b; cursor:pointer;" onclick="closeModal('fareModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <table class="fare-table">
+          <tr><td>Main Gate → Bijnor Railway Station</td><td>₹15 / seat</td></tr>
+          <tr><td>Main Gate → Main Market / Chowk</td><td>₹15 / seat</td></tr>
+          <tr><td>Main Gate → Roadways Bus Stand</td><td>₹20 / seat</td></tr>
+          <tr><td>Main Gate → District Hospital</td><td>₹20 / seat</td></tr>
+        </table>
+        <p style="font-size:11.5px; color:#64748b; margin-top:4px;">
+          * Shared E-Rickshaw / Auto rates agreed with Campus Gate Union. Report overcharging at Gate Desk.
+        </p>
+      </div>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('fareModal')">Got It</button>
+    </div>
+  </div>
+
+  <!-- Gate Safety & Helpdesk Modal -->
+  <div id="safetyModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('safetyModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h4 style="font-size:15px; font-weight:800; color:#0f172a;">🛡️ Campus Gate Safety & Helpdesk</h4>
+        <button type="button" style="background:none; border:none; font-size:18px; font-weight:800; color:#64748b; cursor:pointer;" onclick="closeModal('safetyModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><span>Boarding Discipline:</span> <strong>Wait inside Zone A yellow line</strong></p>
+        <p><span>Main Gate Security Guard:</span> <strong>Gate Post #1 (24×7)</strong></p>
+        <p><span>Emergency Helpline:</span> <strong>112 (UP Police / Ambulance)</strong></p>
+        <p><span>Last Safe Shared Ride:</span> <strong style="color:#e11d48;">06:30 PM Sharp</strong></p>
+      </div>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="closeModal('safetyModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_STATE = {
+      eta: 3,
+      seats: 3,
+      waitingCount: 12,
+      isWaiting: false,
+      tokenNumber: 13,
+      filter: "ALL",
+      currentIndex: 0,
+      schedule: [
+        { time: "08:40 AM", slot: "Slot G-04", type: "Shared E-Rickshaw", route: "Gate → Station / Chowk", tags: ["Station", "Chowk"], fare: "₹15", vehicle: "UP-20-T-4321", driver: "Ramesh Kumar", seats: 3, status: "Arriving" },
+        { time: "08:50 AM", slot: "Slot G-05", type: "E-Rickshaw", route: "Gate → Bijnor Station", tags: ["Station"], fare: "₹15", vehicle: "UP-20-T-5190", driver: "Suresh Pal", seats: 5, status: "Scheduled" },
+        { time: "09:05 AM", slot: "Slot G-06", type: "Shared Auto", route: "Gate → Chowk / Bus Stand", tags: ["Chowk", "Bus Stand"], fare: "₹20", vehicle: "UP-20-AT-1184", driver: "Imran Ali", seats: 4, status: "Scheduled" },
+        { time: "09:20 AM", slot: "Slot G-07", type: "E-Rickshaw", route: "Gate → Bijnor Station", tags: ["Station"], fare: "₹15", vehicle: "UP-20-T-6042", driver: "Vikas Sharma", seats: 5, status: "Slight Delay" }
+      ]
+    };
+
+    const INITIAL_STAND_QUEUE = [
+      { id: "bay1", bay: "Bay 1", type: "E-Rickshaw", plate: "UP-20-T-4321", driver: "Ramesh Kumar", phone: "9837043210", route: "Chandpur Bus Stand / Market", seatsFree: 3, seatsMax: 4, status: "Boarding" },
+      { id: "bay2", bay: "Bay 2", type: "Shared Auto", plate: "UP-20-AT-1184", driver: "Imran Ali", phone: "9837011840", route: "Chandpur Railway Station", seatsFree: 4, seatsMax: 4, status: "Next" },
+      { id: "bay3", bay: "Bay 3", type: "E-Rickshaw", plate: "UP-20-T-5190", driver: "Suresh Pal", phone: "9837051902", route: "Jaleelpur Rd / Bus Stand", seatsFree: 5, seatsMax: 5, status: "Waiting" },
+      { id: "bay4", bay: "Bay 4", type: "Shared Auto", plate: "UP-20-AT-2091", driver: "Farhan Khan", phone: "9837020915", route: "Chandpur Main Market / Station", seatsFree: 4, seatsMax: 4, status: "Waiting" }
+    ];
+
+    const REC_GATE_COORDS = { lat: 29.1322, lng: 78.2466 };
+
+    const MAP_EMBED_URLS = {
+      corridor: "https://maps.google.com/maps?saddr=29.1322,78.2466+(REC+Bijnor+Main+Gate,+Jaleelpur+Road)&daddr=29.1350,78.2708+(Chandpur+Bus+Stand)+to:29.1319,78.2765+(Chandpur+Railway+Station)&z=14&output=embed",
+      gate: "https://maps.google.com/maps?q=29.1322,78.2466+(REC+Bijnor+Main+Gate,+Jaleelpur+Road)&z=16&output=embed",
+      busstand: "https://maps.google.com/maps?q=29.1350,78.2708+(Chandpur+Bus+Stand)&z=16&output=embed",
+      station: "https://maps.google.com/maps?q=29.1319,78.2765+(Chandpur+Railway+Station)&z=16&output=embed"
+    };
+
+    const FARE_SPLIT_ROUTES = {
+      bus_stand: { label: "Chandpur Bus Stand", fullFare: 60, sharedSeat: 15 },
+      railway_station: { label: "Chandpur Railway Station", fullFare: 80, sharedSeat: 20 },
+      jaleelpur_road: { label: "Jaleelpur Road", fullFare: 40, sharedSeat: 10 },
+      main_market: { label: "Chandpur Main Market", fullFare: 60, sharedSeat: 15 }
+    };
+
+    let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+    let standQueue = JSON.parse(JSON.stringify(INITIAL_STAND_QUEUE));
+    let selectedStandId = "bay1";
+    let standTokenSeq = 4;
+    let activeStandToken = null;
+    let standTokenInterval = null;
+    let splitRiders = 4;
+    let currentSafetyShareText = "";
+    let gpsWatchId = null;
+    let lastUserCoords = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function getFilteredSchedule() {
+      const upcoming = [];
+      for (let i = 0; i < state.schedule.length; i++) {
+        const idx = (state.currentIndex + i) % state.schedule.length;
+        const item = state.schedule[idx];
+        if (state.filter === "ALL" || item.tags.includes(state.filter)) {
+          upcoming.push({ ...item, isFirstOverall: i === 0 });
+        }
+      }
+      return upcoming;
+    }
+
+    function render() {
+      const filtered = getFilteredSchedule();
+      const activeRide = filtered[0] || state.schedule[state.currentIndex];
+      const heroCard = document.getElementById("heroCard");
+      const etaBadge = document.getElementById("etaBadge");
+      const heroSeats = document.getElementById("heroSeats");
+
+      const displaySeats = activeRide.isFirstOverall ? state.seats : activeRide.seats;
+      const displayEta = activeRide.isFirstOverall ? state.eta : 8;
+
+      document.getElementById("heroTime").textContent = activeRide.time;
+      document.getElementById("heroFare").textContent = `${activeRide.fare} Fixed`;
+      document.getElementById("heroSlot").textContent = `${activeRide.slot} • ${activeRide.type}`;
+      document.getElementById("heroRoute").textContent = activeRide.route;
+      document.getElementById("heroVehicle").textContent = activeRide.vehicle;
+
+      document.getElementById("modalDriver").textContent = activeRide.driver;
+      document.getElementById("modalVehicle").textContent = `${activeRide.vehicle} (${activeRide.type})`;
+      document.getElementById("modalFare").textContent = `${activeRide.fare} (${activeRide.route})`;
+
+      heroCard.classList.remove("amber-border", "rose-border");
+      etaBadge.classList.remove("amber", "rose");
+
+      if (displaySeats === 0) {
+        etaBadge.textContent = "VEHICLE FULL • BOARDING";
+        etaBadge.classList.add("rose");
+        heroCard.classList.add("rose-border");
+        heroSeats.textContent = "0 Seats (Full)";
+        heroSeats.style.color = "#e11d48";
+      } else {
+        heroSeats.textContent = `${displaySeats} ${displaySeats === 1 ? "Seat" : "Seats"} Left`;
+        heroSeats.style.color = "#0f172a";
+        if (displayEta === 0) {
+          etaBadge.textContent = "AT GATE NOW • BOARDING";
+          etaBadge.classList.add("amber");
+          heroCard.classList.add("amber-border");
+          document.getElementById("modalStatus").textContent = "At Main Gate • Zone A";
+        } else if (displayEta >= 6) {
+          etaBadge.textContent = `SCHEDULED • ETA ${displayEta} MIN`;
+          etaBadge.classList.add("amber");
+          heroCard.classList.add("amber-border");
+          document.getElementById("modalStatus").textContent = "En route to Campus Gate";
+        } else {
+          etaBadge.textContent = `ARRIVING • ETA ${displayEta} MIN`;
+          document.getElementById("modalStatus").textContent = "On Route • 800m away";
+        }
+      }
+
+      document.getElementById("adminSeatDisplay").textContent = `${state.seats} ${state.seats === 1 ? "Seat" : "Seats"} Available`;
+
+      // Waiting Counter, Surge Banner & Boarding Token
+      document.getElementById("waitingCount").textContent = state.waitingCount;
+      document.getElementById("metricCheckins").textContent = state.waitingCount;
+      document.getElementById("surgeBanner").classList.toggle("visible", state.waitingCount >= 15);
+
+      const checkInBtn = document.getElementById("checkInBtn");
+      const tokenBox = document.getElementById("tokenBox");
+      if (state.isWaiting) {
+        checkInBtn.textContent = "✅ Checked In";
+        checkInBtn.classList.add("checked");
+        tokenBox.classList.add("visible");
+        document.getElementById("tokenId").textContent = `🎟️ Boarding Token #A-${state.tokenNumber}`;
+        document.getElementById("tokenMeta").textContent = `Show to ${activeRide.driver} (${activeRide.vehicle}) • Fixed Fare ${activeRide.fare}`;
+      } else {
+        checkInBtn.textContent = "✋ I Am Waiting Here";
+        checkInBtn.classList.remove("checked");
+        tokenBox.classList.remove("visible");
+      }
+
+      // Upcoming Slots
+      const slotsList = document.getElementById("slotsList");
+      slotsList.innerHTML = "";
+      const rest = filtered.slice(1);
+      document.getElementById("queueCountLabel").textContent = `${rest.length} Upcoming`;
+
+      rest.forEach(s => {
+        const badgeClass = s.status === "Slight Delay" ? "badge-amber" : "badge-blue";
+        const item = document.createElement("div");
+        item.className = "slot-item";
+        item.innerHTML = `
+          <div>
+            <div class="slot-time-row">
+              <span class="slot-time">${s.time}</span>
+              <span class="slot-code">• ${s.slot} (${s.fare})</span>
+            </div>
+            <div class="slot-route">${s.type} • ${s.route}</div>
+          </div>
+          <div class="slot-right">
+            <span class="badge ${badgeClass}">${s.status}</span>
+            <div class="slot-seats">${s.seats} Seats</div>
+          </div>
+        `;
+        slotsList.appendChild(item);
+      });
+    }
+
+    function setFilter(tag, btnEl) {
+      state.filter = tag;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      render();
+    }
+
+    function toggleCheckIn() {
+      state.isWaiting = !state.isWaiting;
+      if (state.isWaiting) {
+        state.waitingCount += 1;
+        state.tokenNumber = state.waitingCount;
+        showToast(`Token #A-${state.tokenNumber} issued at Zone A!`);
+      } else {
+        state.waitingCount = Math.max(0, state.waitingCount - 1);
+        showToast("Queue check-in cancelled");
+      }
+      render();
+    }
+
+    function setEta(mins, btnEl) {
+      state.eta = mins;
+      document.querySelectorAll(".ctrl-btn").forEach(btn => btn.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      render();
+      showToast(mins === 0 ? "Status: Arrived at Gate" : `ETA updated to ${mins} min`);
+    }
+
+    function changeSeats(delta) {
+      const next = state.seats + delta;
+      if (next >= 0 && next <= 5) {
+        state.seats = next;
+        render();
+      }
+    }
+
+    function simulateCrowdSurge() {
+      state.waitingCount += 5;
+      render();
+      switchTab("student");
+      showToast("Rush surge alert sent to Gate Union!");
+    }
+
+    function dispatchVehicle() {
+      const boarded = Math.min(state.waitingCount, 4);
+      state.waitingCount = Math.max(0, state.waitingCount - boarded);
+      state.isWaiting = false;
+      state.currentIndex = (state.currentIndex + 1) % state.schedule.length;
+      state.seats = state.schedule[state.currentIndex].seats;
+      state.eta = 4;
+      render();
+      switchTab("student");
+      showToast("Ride departed! Next slot loaded.");
+    }
+
+    function resetDemo() {
+      state = JSON.parse(JSON.stringify(INITIAL_STATE));
+      document.querySelectorAll(".filter-chip").forEach((c, idx) => c.classList.toggle("active", idx === 0));
+      clearInterval(standTokenInterval);
+      standTokenInterval = null;
+      standQueue = JSON.parse(JSON.stringify(INITIAL_STAND_QUEUE));
+      selectedStandId = "bay1";
+      standTokenSeq = 4;
+      activeStandToken = null;
+      splitRiders = 4;
+      document.getElementById("splitDestSelect").value = "bus_stand";
+      document.querySelectorAll("#riderCountGroup .seg-btn").forEach((b, idx) => b.classList.toggle("active", idx === 3));
+      document.getElementById("guardPlateInput").value = "";
+      document.getElementById("guardPhoneInput").value = "";
+      document.getElementById("guardPreviewCard").classList.remove("visible");
+      currentSafetyShareText = "";
+      if (gpsWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+        gpsWatchId = null;
+      }
+      lastUserCoords = null;
+      resetGpsReadout();
+      setMapView("corridor", document.querySelector("#mapModeRow .map-mode-btn"));
+      render();
+      renderStandQueue();
+      renderStandToken();
+      updateFareSplit();
+      showToast("Demo reset to initial state");
+    }
+
+    /* 0. Live Google Maps & GPS Tracker */
+    function setMapView(mode, btnEl) {
+      const frame = document.getElementById("transitMapFrame");
+      const url = MAP_EMBED_URLS[mode] || MAP_EMBED_URLS.corridor;
+      if (frame.src !== url) {
+        frame.src = url;
+      }
+      document.querySelectorAll("#mapModeRow .map-mode-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const toRad = deg => (deg * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function resetGpsReadout() {
+      const box = document.getElementById("gpsReadoutBox");
+      box.classList.remove("connected");
+      document.getElementById("gpsDistanceValue").textContent = "-- km to Gate";
+      document.getElementById("gpsStatusText").textContent =
+        "Connect GPS to measure live distance to REC Bijnor Main Gate (Chandpur)";
+      const accBadge = document.getElementById("gpsAccuracyBadge");
+      accBadge.textContent = "GPS Off";
+      accBadge.className = "badge badge-amber";
+      document.getElementById("connectGpsBtn").textContent = "📡 Connect My Live GPS";
+      document.getElementById("connectGpsBtn").classList.remove("checked");
+      document.getElementById("openGmapsLink").href =
+        `https://www.google.com/maps/dir/?api=1&destination=${REC_GATE_COORDS.lat},${REC_GATE_COORDS.lng}&travelmode=driving`;
+    }
+
+    function handleGpsSuccess(position) {
+      const { latitude, longitude, accuracy } = position.coords;
+      lastUserCoords = { lat: latitude, lng: longitude };
+      const distKm = haversineKm(latitude, longitude, REC_GATE_COORDS.lat, REC_GATE_COORDS.lng);
+      const box = document.getElementById("gpsReadoutBox");
+      box.classList.add("connected");
+
+      document.getElementById("gpsDistanceValue").textContent =
+        distKm < 0.15 ? `${(distKm * 1000).toFixed(0)} m (At Gate!)` : `${distKm.toFixed(2)} km to Gate`;
+
+      const estAutoMins = Math.max(1, Math.round((distKm / 22) * 60));
+      const accText = Number.isFinite(accuracy) ? `±${Math.round(accuracy)}m` : "Live";
+      document.getElementById("gpsStatusText").textContent =
+        distKm < 0.15
+          ? `You are near REC Main Gate • ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`
+          : `~${estAutoMins} min auto ride • Live coords ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+
+      const accBadge = document.getElementById("gpsAccuracyBadge");
+      accBadge.textContent = `LIVE ${accText}`;
+      accBadge.className = "badge badge-emerald";
+
+      const btn = document.getElementById("connectGpsBtn");
+      btn.textContent = "✅ GPS Connected • Refresh";
+      btn.classList.add("checked");
+
+      document.getElementById("openGmapsLink").href =
+        `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${REC_GATE_COORDS.lat},${REC_GATE_COORDS.lng}&travelmode=driving`;
+    }
+
+    function handleGpsError(err) {
+      const accBadge = document.getElementById("gpsAccuracyBadge");
+      accBadge.textContent = "GPS Blocked";
+      accBadge.className = "badge badge-rose";
+      let msg = "Location unavailable. Enable GPS permission and try again.";
+      if (err && err.code === 1) {
+        msg = "Location permission denied. Allow GPS in browser settings.";
+      } else if (err && err.code === 3) {
+        msg = "GPS timed out. Move near open sky or retry.";
+      }
+      document.getElementById("gpsStatusText").textContent = msg;
+      showToast(msg);
+    }
+
+    function connectLiveGps() {
+      if (!navigator.geolocation) {
+        handleGpsError({ code: 2 });
+        return;
+      }
+      document.getElementById("gpsStatusText").textContent = "Locating your phone/PC via GPS...";
+      const opts = { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 };
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          handleGpsSuccess(pos);
+          showToast("Live GPS connected to REC Bijnor Gate!");
+        },
+        handleGpsError,
+        opts
+      );
+      if (gpsWatchId === null && navigator.geolocation.watchPosition) {
+        gpsWatchId = navigator.geolocation.watchPosition(handleGpsSuccess, () => {}, opts);
+      }
+    }
+
+    /* 1. Main Gate Stand Queue & 5-Min Boarding Token */
+    function renderStandQueue() {
+      const listEl = document.getElementById("standQueueList");
+      listEl.innerHTML = "";
+      const readyCount = standQueue.filter(v => v.seatsFree > 0).length;
+      document.getElementById("standWaitingBadge").textContent = `${readyCount} at Gate`;
+
+      standQueue.forEach(v => {
+        const isSelected = v.id === selectedStandId;
+        const hasTokenHere = activeStandToken && !activeStandToken.expired && activeStandToken.vehicleId === v.id;
+        const badgeClass = hasTokenHere
+          ? "badge-emerald"
+          : (v.status === "Boarding" ? "badge-amber" : "badge-blue");
+        const badgeText = hasTokenHere ? activeStandToken.code : v.status;
+
+        const row = document.createElement("div");
+        row.className = "stand-item" + (isSelected ? " selected" : "");
+        row.onclick = () => selectStandVehicle(v.id);
+
+        const left = document.createElement("div");
+        const bayLine = document.createElement("div");
+        bayLine.className = "stand-bay";
+        bayLine.textContent = `${v.bay} • ${v.type}`;
+
+        const plateLine = document.createElement("div");
+        plateLine.className = "stand-plate";
+        plateLine.textContent = `${v.plate} • ${v.driver}`;
+
+        const subLine = document.createElement("div");
+        subLine.className = "stand-sub";
+        subLine.textContent = `Route: ${v.route}`;
+
+        left.appendChild(bayLine);
+        left.appendChild(plateLine);
+        left.appendChild(subLine);
+
+        const right = document.createElement("div");
+        right.className = "slot-right";
+
+        const badge = document.createElement("span");
+        badge.className = `badge ${badgeClass}`;
+        badge.textContent = badgeText;
+
+        const seats = document.createElement("div");
+        seats.className = "slot-seats";
+        seats.textContent = `${v.seatsFree}/${v.seatsMax} seats`;
+
+        right.appendChild(badge);
+        right.appendChild(seats);
+
+        row.appendChild(left);
+        row.appendChild(right);
+        listEl.appendChild(row);
+      });
+    }
+
+    function selectStandVehicle(id) {
+      selectedStandId = id;
+      renderStandQueue();
+    }
+
+    function formatTimer(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function issueStandToken() {
+      if (activeStandToken && !activeStandToken.expired) {
+        showToast(`Token ${activeStandToken.code} is already active (${formatTimer(activeStandToken.secondsLeft)} left)`);
+        return;
+      }
+
+      const vehicle = standQueue.find(v => v.id === selectedStandId) || standQueue[0];
+      if (!vehicle || vehicle.seatsFree <= 0) {
+        showToast("Selected vehicle is full. Pick another auto in queue.");
+        return;
+      }
+
+      vehicle.seatsFree -= 1;
+      const code = `AUTO-${String(standTokenSeq).padStart(2, "0")}`;
+      standTokenSeq += 1;
+
+      activeStandToken = {
+        code,
+        vehicleId: vehicle.id,
+        bay: vehicle.bay,
+        type: vehicle.type,
+        plate: vehicle.plate,
+        driver: vehicle.driver,
+        phone: vehicle.phone,
+        route: vehicle.route,
+        secondsLeft: 300,
+        totalSeconds: 300,
+        expired: false
+      };
+
+      clearInterval(standTokenInterval);
+      standTokenInterval = setInterval(tickStandToken, 1000);
+
+      renderStandQueue();
+      renderStandToken();
+      showToast(`Boarding Token ${code} issued (5:00 valid)`);
+    }
+
+    function tickStandToken() {
+      if (!activeStandToken || activeStandToken.expired) return;
+      activeStandToken.secondsLeft -= 1;
+      if (activeStandToken.secondsLeft <= 0) {
+        activeStandToken.secondsLeft = 0;
+        activeStandToken.expired = true;
+        clearInterval(standTokenInterval);
+        standTokenInterval = null;
+        const vehicle = standQueue.find(v => v.id === activeStandToken.vehicleId);
+        if (vehicle && vehicle.seatsFree < vehicle.seatsMax) {
+          vehicle.seatsFree += 1;
+        }
+        renderStandQueue();
+        showToast(`Token ${activeStandToken.code} expired. Seat released.`);
+      }
+      renderStandToken();
+    }
+
+    function cancelStandToken() {
+      if (!activeStandToken) return;
+      if (!activeStandToken.expired) {
+        const vehicle = standQueue.find(v => v.id === activeStandToken.vehicleId);
+        if (vehicle && vehicle.seatsFree < vehicle.seatsMax) {
+          vehicle.seatsFree += 1;
+        }
+      }
+      clearInterval(standTokenInterval);
+      standTokenInterval = null;
+      const prevCode = activeStandToken.code;
+      activeStandToken = null;
+      renderStandQueue();
+      renderStandToken();
+      showToast(`Token ${prevCode} released`);
+    }
+
+    function renderStandToken() {
+      const card = document.getElementById("standTokenCard");
+      const issueBtn = document.getElementById("issueStandTokenBtn");
+      if (!activeStandToken) {
+        card.classList.remove("visible", "expired");
+        issueBtn.textContent = "🎟️ Generate 5-Min Boarding Token";
+        return;
+      }
+
+      card.classList.add("visible");
+      card.classList.toggle("expired", activeStandToken.expired);
+      document.getElementById("standTokenCode").textContent = activeStandToken.code;
+
+      const timerEl = document.getElementById("standTokenTimer");
+      const progressEl = document.getElementById("standTokenProgress");
+      timerEl.classList.remove("urgent", "expired");
+
+      if (activeStandToken.expired) {
+        timerEl.textContent = "00:00 • EXPIRED";
+        timerEl.classList.add("expired");
+        progressEl.style.width = "0%";
+        document.getElementById("standTokenDetails").textContent =
+          `${activeStandToken.bay} • ${activeStandToken.plate} • Token expired, issue a new one if still at Gate.`;
+        issueBtn.textContent = "🎟️ Issue New 5-Min Token";
+      } else {
+        const pct = (activeStandToken.secondsLeft / activeStandToken.totalSeconds) * 100;
+        timerEl.textContent = `${formatTimer(activeStandToken.secondsLeft)} LEFT`;
+        if (activeStandToken.secondsLeft <= 60) {
+          timerEl.classList.add("urgent");
+        }
+        progressEl.style.width = `${pct.toFixed(1)}%`;
+        document.getElementById("standTokenDetails").textContent =
+          `${activeStandToken.bay} • ${activeStandToken.plate} (${activeStandToken.driver}) • ${activeStandToken.route}`;
+        issueBtn.textContent = `✅ Active Token: ${activeStandToken.code}`;
+      }
+    }
+
+    function useTokenInTripGuard() {
+      const source = activeStandToken || standQueue.find(v => v.id === selectedStandId) || standQueue[0];
+      if (!source) return;
+      document.getElementById("guardPlateInput").value = source.plate;
+      document.getElementById("guardPhoneInput").value = source.phone;
+      document.getElementById("safeRideCard").scrollIntoView({ behavior: "smooth", block: "center" });
+      generateSafetyCard();
+    }
+
+    /* 2. Shared Auto Fare-Split Calculator */
+    function formatRupees(amount) {
+      return Number.isInteger(amount) ? `₹${amount}` : `₹${amount.toFixed(2)}`;
+    }
+
+    function setRiderCount(count, btnEl) {
+      splitRiders = count;
+      document.querySelectorAll("#riderCountGroup .seg-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      updateFareSplit();
+    }
+
+    function updateFareSplit() {
+      const key = document.getElementById("splitDestSelect").value;
+      const route = FARE_SPLIT_ROUTES[key] || FARE_SPLIT_ROUTES.bus_stand;
+      const perPerson = route.fullFare / splitRiders;
+
+      document.getElementById("splitPerPerson").textContent = formatRupees(perPerson);
+      document.getElementById("splitFormula").textContent =
+        `₹${route.fullFare} total ÷ ${splitRiders} ${splitRiders === 1 ? "student" : "students"}`;
+
+      let hint = "";
+      if (splitRiders === 1) {
+        hint = `Solo reserve • Or join shared auto for ₹${route.sharedSeat}/seat`;
+      } else if (splitRiders === 4) {
+        hint = `Matches fixed ₹${route.sharedSeat}/seat shared fare`;
+      } else {
+        const saved = route.fullFare - perPerson;
+        hint = `Saves ${formatRupees(saved)} each vs solo reserve`;
+      }
+      document.getElementById("splitSavings").textContent = hint;
+    }
+
+    /* 3. Safe-Ride Trip Guard Card */
+    function fillGuardFromActiveVehicle() {
+      const source = (activeStandToken && !activeStandToken.expired)
+        ? activeStandToken
+        : (standQueue.find(v => v.id === selectedStandId) || standQueue[0]);
+      if (!source) return;
+      document.getElementById("guardPlateInput").value = source.plate;
+      document.getElementById("guardPhoneInput").value = source.phone;
+      showToast(`Filled ${source.plate} (${source.driver})`);
+    }
+
+    function generateSafetyCard() {
+      const plateRaw = document.getElementById("guardPlateInput").value.trim().toUpperCase();
+      const phoneRaw = document.getElementById("guardPhoneInput").value.trim();
+      const tripLabel = document.getElementById("guardTripSelect").value;
+
+      if (plateRaw.length < 4) {
+        showToast("Enter valid auto plate number (e.g. UP-20-T-4321)");
+        document.getElementById("guardPlateInput").focus();
+        return;
+      }
+
+      const digitsOnly = phoneRaw.replace(/\D/g, "");
+      if (digitsOnly.length < 10) {
+        showToast("Enter 10-digit driver contact number");
+        document.getElementById("guardPhoneInput").focus();
+        return;
+      }
+
+      document.getElementById("guardPlateInput").value = plateRaw;
+      const loggedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      document.getElementById("guardPreviewRoute").textContent = tripLabel;
+      document.getElementById("guardPreviewPlate").textContent = plateRaw;
+      const phoneLink = document.getElementById("guardPreviewPhoneLink");
+      phoneLink.textContent = phoneRaw;
+      phoneLink.href = `tel:${digitsOnly}`;
+      document.getElementById("guardPreviewTime").textContent = loggedAt;
+
+      currentSafetyShareText =
+        `🛡️ REC Bijnor Safe-Ride Trip Guard\n` +
+        `Trip: ${tripLabel}\n` +
+        `Auto/E-Rickshaw Plate: ${plateRaw}\n` +
+        `Driver Contact: ${phoneRaw}\n` +
+        `Boarding: REC Bijnor Main Gate (Zone A)\n` +
+        `Time: ${loggedAt}\n` +
+        `Helpline: 112 (UP Police) / REC Gate Post #1`;
+
+      document.getElementById("guardWaLink").href =
+        `https://wa.me/?text=${encodeURIComponent(currentSafetyShareText)}`;
+
+      document.getElementById("guardPreviewCard").classList.add("visible");
+      showToast("Safe-Ride Guard card generated!");
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          resolve();
+        } catch (err) {
+          document.body.removeChild(ta);
+          reject(err);
+        }
+      });
+    }
+
+    function copySafetyCard() {
+      if (!currentSafetyShareText) {
+        showToast("Generate the safety card first");
+        return;
+      }
+      copyTextFallback(currentSafetyShareText)
+        .then(() => showToast("Safety card copied to clipboard!"))
+        .catch(() => showToast("Copy failed — select card details manually"));
+    }
+
+    async function shareSafetyCard() {
+      if (!currentSafetyShareText) {
+        showToast("Generate the safety card first");
+        return;
+      }
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "REC Bijnor Safe-Ride Trip Guard",
+            text: currentSafetyShareText
+          });
+          showToast("Safety card shared!");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      copySafetyCard();
+    }
+
+    function submitFeedback(label, btnEl) {
+      document.querySelectorAll(".fb-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+      showToast(`Feedback recorded: "${label}"`);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.getElementById("nav-" + tabName).classList.add("active");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    render();
+    renderStandQueue();
+    renderStandToken();
+    updateFareSplit();
+  </script>
+</body>
+</html>
